@@ -1938,6 +1938,19 @@ function BewertungOffenland_1_1_3() {
 	this.txt = "Deckung der Kräuter";
 	this.lrtCodes = [6410, 6440, 6510];
 
+	this.prepareHTML = function (b) {
+		let lrtCode = b.lrtCode;
+		let titleElement = b.getSectionTitleElement("T113_1");
+		if (lrtCode === 6510) {
+			titleElement.innerText = "1.1.3 Gesamtdeckungsanteil [%] lebensraumtypischer Kräuter (je nach Basenversorgung der Standorte, ohne Störungszeiger)";
+			// console.info("value_145_t211_1_1_"+b.layerId);
+			// console.info(document.getElementById("value_145_t211_1_1_"+b.datensatzNr));
+			// document.getElementById("value_145_t211_1_1_" + b.datensatzNr).style.display = 'none';
+			// document.getElementById("name_145_t211_1_1_" + b.datensatzNr).style.display = 'none';
+		}
+	}
+
+
 	this.bewerte = function (b) {
 		var result = -1;
 		var lrtCode = b.lrtCode;
